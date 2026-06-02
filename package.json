@@ -1,0 +1,27 @@
+{
+  "name": "umbraculum-integrator-sample",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Minimal external integrator sample — published npm SDK, bearer auth, platform-only API smoke",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node quickstart.mjs",
+    "check": "node --check quickstart.mjs"
+  },
+  "dependencies": {
+    "@umbraculum/api-client": "^0.0.1",
+    "@umbraculum/contracts": "^0.0.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/umbraculum-dev/umbraculum-integrator-sample.git"
+  },
+  "bugs": {
+    "url": "https://github.com/umbraculum-dev/umbraculum-dev/issues"
+  },
+  "homepage": "https://github.com/umbraculum-dev/umbraculum-integrator-sample#readme"
+}

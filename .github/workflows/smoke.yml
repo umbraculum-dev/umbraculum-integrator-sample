@@ -1,0 +1,42 @@
+name: smoke
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  live:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Live smoke (requires UMBRACULUM_BASE_URL secret)
+        env:
+          UMBRACULUM_BASE_URL: ${{ secrets.UMBRACULUM_BASE_URL }}
+          UMBRACULUM_EMAIL: ${{ secrets.UMBRACULUM_EMAIL }}
+          UMBRACULUM_PASSWORD: ${{ secrets.UMBRACULUM_PASSWORD }}
+        run: |
+          if [ -z "${UMBRACULUM_BASE_URL:-}" ]; then
+            echo "Skip: set repo secrets UMBRACULUM_BASE_URL (+ optional EMAIL/PASSWORD) for live smoke"
+            exit 0
+          fi
+          npm start
